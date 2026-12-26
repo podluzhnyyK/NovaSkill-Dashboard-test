@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f6fa" />
+    <meta name="description" content="Интерактивный аналитический отчёт NovaSkill: динамика обращений, воронка продаж и расчёт команды." />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem("novaskill-dashboard-theme");
+          const theme = saved === "light" || saved === "dark" ? saved : (window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          document.documentElement.dataset.theme = theme;
+        } catch { /* Используем светлую тему по умолчанию. */ }
+      })();
+    </script>
+    <title>NovaSkill — Sales Operations Report</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles/themes.css" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <link rel="stylesheet" href="/src/styles/responsive.css" />
+    <link rel="stylesheet" href="/src/styles/readability.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#overview" aria-label="NovaSkill — к началу отчёта">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span class="brand-copy">
+            <strong>NovaSkill</strong>
+            <small>SALES OPERATIONS</small>
+          </span>
+        </a>
+        <nav class="top-nav" aria-label="Навигация по отчёту">
+          <a href="#trend">Динамика</a>
+          <a href="#operations">Обработка</a>
+          <a href="#funnel">Воронка</a>
+          <a href="#staffing">Команда</a>
+        </nav>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Включить тёмную тему" title="Переключить тему">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"/></svg>
+          <span class="theme-toggle-label">Тема</span>
+        </button>
+      </header>
+
+      <main>
+        <section class="hero section-wrap" id="overview" aria-labelledby="page-title">
+          <div class="hero-main">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> ОПЕРАЦИОННЫЙ ОТЧЁТ <span class="eyebrow-divider">/</span> <span id="hero-period"></span> <span class="small-pill" id="data-mode-badge">DEMO</span></div>
+            <h1 id="page-title">Масштабировать продажи,<br /><span>не теряя качество</span></h1>
+            <p class="hero-description">Анализ входящего потока, скорости обработки и потребности в собственной команде продаж.</p>
+            <div class="hero-insight">
+              <span class="insight-icon" aria-hidden="true">↗</span>
+              <p id="hero-insight-copy"></p>
+            </div>
+          </div>
+          <aside class="hero-side" id="hero-side" aria-label="Ключевой ориентир по команде">
+            <div class="hero-side-top">
+              <span class="side-label">РАСЧЁТНЫЙ ОРИЕНТИР</span>
+              <span class="side-icon" aria-hidden="true">◎</span>
+            </div>
+            <div class="hero-side-value"><strong id="hero-shift-count">—</strong> <span>чел.</span></div>
+            <div class="hero-side-caption">в ежедневной смене</div>
+            <div class="side-rule"></div>
+            <div class="side-foot">
+              <div><strong id="hero-headcount-base">—</strong><span>штат <span id="hero-schedule-label">—</span></span></div>
+              <div><strong id="hero-headcount-reserve">—</strong><span>с резервом</span></div>
+            </div>
+            <span class="side-note" id="hero-demand-note"></span>
+          </aside>
+
+          <div class="kpi-grid" aria-label="Ключевые показатели">
+            <article class="kpi-card kpi-primary">
+              <div class="kpi-top"><span class="kpi-label">Тёплые контакты / день</span><span class="kpi-symbol">↗</span></div>
+              <div class="kpi-value" id="kpi-warm" aria-live="polite">—</div>
+              <div class="kpi-foot"><span class="kpi-delta positive" id="kpi-warm-delta">—</span><span class="kpi-period" id="kpi-month-label">—</span></div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-top"><span class="kpi-label">Горячие заявки / день</span><span class="kpi-symbol">◉</span></div>
+              <div class="kpi-value" id="kpi-hot" aria-live="polite">—</div>
+              <div class="kpi-foot"><span class="kpi-delta positive" id="kpi-hot-delta">—</span><span class="kpi-period">в выбранном месяце</span></div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-top"><span class="kpi-label">Вечерний поток</span><span class="kpi-symbol">◷</span></div>
+              <div class="kpi-value"><span id="kpi-evening-share">—</span><span class="value-unit">%</span></div>
+              <div class="kpi-foot"><span class="kpi-delta neutral" id="kpi-evening-time">—</span><span class="kpi-period">каждый день</span></div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-top"><span class="kpi-label">Медиана до первого касания</span><span class="kpi-symbol">◷</span></div>
+              <div class="kpi-value" id="kpi-median-first-touch">—</div>
+              <div class="kpi-foot"><span class="kpi-delta neutral" id="kpi-median-status">Контроль SLA</span><span class="kpi-period">текущая модель</span></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="report-section section-wrap" id="trend" aria-labelledby="trend-title">
+          <div class="section-heading">
+            <div><div class="section-kicker">01 / ДИНАМИКА</div><h2 id="trend-title">Динамика входящего потока</h2><p class="section-subtitle">Среднее количество обращений в день по месяцам.</p></div>
+            <div class="month-switch" id="month-switcher" role="group" aria-label="Выбрать месяц"></div>
+          </div>
+          <div class="trend-card panel">
+            <div class="trend-card-header">
+              <div><span class="panel-overline">ОБЪЁМ ОБРАЩЕНИЙ</span><h3 id="trend-selected-title">—</h3></div>
+              <div class="trend-legend"><span><i class="legend-dot warm-dot"></i>Тёплые контакты</span><span><i class="legend-dot hot-dot"></i>Горячие заявки</span></div>
+            </div>
+            <div class="trend-chart" id="monthly-chart" aria-label="Динамика количества тёплых контактов и горячих заявок по месяцам"></div>
+            <div class="trend-callout" id="trend-comparison" aria-live="polite"></div>
+            <p class="chart-footnote">Показатели отображаются на отдельных шкалах: контакты и горячие заявки имеют разный порядок величин.</p>
+          </div>
+        </section>
+
+        <section class="report-section section-wrap" id="operations" aria-labelledby="operations-title">
+          <div class="section-heading">
+            <div><div class="section-kicker">02 / ОПЕРАЦИОННАЯ МОДЕЛЬ</div><h2 id="operations-title">Распределение входящего потока</h2><p class="section-subtitle">Высокая доля обращений приходится на ограниченное временное окно.</p></div>
+          </div>
+          <div class="operations-grid">
+            <article class="panel traffic-panel">
+              <div class="panel-title-row"><div><span class="panel-overline">РАСПРЕДЕЛЕНИЕ ПО ВРЕМЕНИ</span><h3>Вечерний интервал</h3></div><span class="small-pill" id="traffic-working-days">—</span></div>
+              <div class="traffic-main">
+                <div class="donut-wrap" id="traffic-donut-wrap" role="img" aria-label="Распределение вечерних обращений"><div class="donut" id="traffic-donut"><div class="donut-center"><strong><span id="traffic-evening-share">—</span><span>%</span></strong><small>контактов</small></div></div></div>
+                <div class="traffic-copy"><span class="traffic-time" id="traffic-evening-time">—</span><strong>Основное окно входящего потока</strong><p>Планирование смен должно учитывать вечернюю концентрацию обращений.</p></div>
+              </div>
+              <div class="peak-grid">
+                <div class="peak-stat"><span>Среднее в день запуска</span><strong id="peak-average-contacts">—</strong><small>новых контактов</small></div>
+                <div class="peak-stat"><span>Максимальный пик</span><strong id="peak-max-contacts">—</strong><small>новых контактов</small></div>
+                <div class="peak-stat"><span>Горячие заявки</span><strong id="peak-max-hot">—</strong><small>максимум за день</small></div>
+                <div class="peak-stat"><span>Длительность пика</span><strong id="peak-duration">—</strong><small>обычно на запуске</small></div>
+              </div>
+              <p class="ratio-note" id="ratio-note"></p>
+              <p class="launch-note" id="launch-note"></p>
+            </article>
+            <article class="panel response-panel">
+              <div class="panel-title-row"><div><span class="panel-overline">СКОРОСТЬ ОБРАБОТКИ</span><h3>Показатели первого касания</h3></div><span class="small-pill">Контроль SLA</span></div>
+              <div class="response-metrics" id="response-metrics"></div>
+              <div class="response-note"><span class="note-mark">!</span><p id="response-note-copy"></p></div>
+            </article>
+          </div>
+          <article class="panel vendor-panel">
+            <div class="panel-title-row vendor-heading"><div><span class="panel-overline">ТЕКУЩАЯ МОДЕЛЬ</span><h3>Аутсорсинговая команда</h3></div><div class="vendor-headcount"><strong id="vendor-headcount">—</strong><span><span id="vendor-manager-unit">менеджеров</span> в смене<br />из <span id="vendor-total-headcount">—</span> в штате подрядчика</span></div></div>
+            <div class="vendor-metrics">
+              <div><span>Попытки звонка / менеджер в день</span><strong id="vendor-calls">—</strong></div>
+              <div><span>Сообщения / менеджер в день</span><strong id="vendor-messages">—</strong></div>
+              <div><span>Телефон, включая гудки</span><strong><span id="vendor-phone-minutes">—</span> <small>мин</small></strong></div>
+              <div><span>Зафиксированная активность</span><strong><span id="vendor-activity-hours">—</span> <small>ч</small></strong></div>
+            </div>
+            <div class="outsourcing-benchmark" aria-labelledby="benchmark-title">
+              <div class="benchmark-heading">
+                <div><span class="panel-overline">СОПОСТАВЛЕНИЕ ЧИСЛЕННОСТИ</span><h4 id="benchmark-title">Сравнение средней смены с расчётной потребностью</h4></div>
+                <span class="small-pill">Не оценка эффективности</span>
+              </div>
+              <div class="benchmark-bars" role="img" aria-label="Сравнение расчётной потребности и средней смены подрядчика">
+                <div class="benchmark-row">
+                  <div class="benchmark-label"><span>Расчётная потребность</span><strong><span id="benchmark-required-count">—</span> <span id="benchmark-required-unit">менеджера</span></strong></div>
+                  <div class="benchmark-track"><i id="benchmark-required-fill" class="benchmark-fill benchmark-fill-required" style="width:57.1%"></i></div>
+                </div>
+                <div class="benchmark-row">
+                  <div class="benchmark-label"><span>Средняя смена подрядчика</span><strong><span id="benchmark-contractor-count">—</span> <span id="benchmark-contractor-unit">менеджера</span></strong></div>
+                  <div class="benchmark-track"><i id="benchmark-contractor-fill" class="benchmark-fill benchmark-fill-contractor" style="width:76.7%"></i></div>
+                </div>
+              </div>
+              <div class="benchmark-delta">
+                <div><strong id="benchmark-manager-gap">—</strong><span id="benchmark-manager-gap-label">разница с расчётным ориентиром</span></div>
+                <div><strong id="benchmark-manager-gap-percent">—</strong><span>к расчётной потребности</span></div>
+              </div>
+              <div class="benchmark-activity">
+                <div><strong id="benchmark-activity-per-manager">—</strong><span>зафиксированная активность на менеджера</span></div>
+                <div><strong id="benchmark-activity-total">≈57,0 чел.-ч</strong><span id="benchmark-activity-formula"></span></div>
+              </div>
+              <p class="benchmark-warning" id="benchmark-warning"></p>
+            </div>
+            <p class="vendor-footnote" id="vendor-footnote"></p>
+          </article>
+        </section>
+
+        <section class="report-section section-wrap" id="funnel" aria-labelledby="funnel-title">
+          <div class="section-heading">
+            <div><div class="section-kicker">03 / КОНВЕРСИЯ</div><h2 id="funnel-title">Воронка обработки обращений</h2><p class="section-subtitle" id="funnel-subtitle">Сколько контактов доходит до каждого этапа.</p></div>
+            <div class="funnel-switch" id="funnel-switcher" role="group" aria-label="Выбрать тип обращений"><button type="button" class="switch-button is-active" data-funnel="warm" aria-pressed="true">Тёплые</button><button type="button" class="switch-button" data-funnel="hot" aria-pressed="false">Горячие</button></div>
+          </div>
+          <div class="panel funnel-panel">
+            <div class="funnel-topline"><div><span class="panel-overline">ВОРОНКА ОБРАБОТКИ</span><h3 id="funnel-mode-title">Тёплые контакты</h3></div><span class="base-count" id="funnel-base-count">База сравнения</span></div>
+            <div class="funnel-bars" id="funnel-bars" aria-live="polite"></div>
+            <div class="funnel-insight" id="funnel-insight"><span class="funnel-insight-icon">↳</span><p>Из 100 тёплых контактов полностью оплачивают программу в течение 14 дней — 7.</p></div>
+            <p class="chart-footnote" id="funnel-footnote"></p>
+          </div>
+        </section>
+
+        <section class="report-section section-wrap" id="staffing" aria-labelledby="staffing-title">
+          <div class="section-heading"><div><div class="section-kicker">04 / ПЛАНИРОВАНИЕ РЕСУРСОВ</div><h2 id="staffing-title">Сколько менеджеров нужно?</h2><p class="section-subtitle">Измените размер смены и оцените доступную полезную мощность.</p></div></div>
+          <div class="staffing-grid">
+            <article class="panel calculator-panel">
+              <div class="panel-overline">СЦЕНАРИЙ СМЕНЫ</div>
+              <div class="slider-heading"><label for="manager-slider">Менеджеров в смене</label><output id="manager-count" for="manager-slider">—</output></div>
+              <input id="manager-slider" class="manager-slider" type="range" min="1" max="1" step="1" value="1" />
+              <div class="slider-scale"><span id="slider-min-label">—</span><span id="slider-max-label">—</span></div>
+              <div class="staff-status-row"><span id="staff-status" class="status-tag status-balanced">Баланс мощности</span><span class="status-explain" id="staff-status-explain">—</span></div>
+              <div class="capacity-visual"><div class="capacity-labels"><span>Мощность команды / потребность</span><strong><span id="capacity-value">—</span> / <span id="capacity-demand-value">—</span> ч</strong></div><div class="capacity-track"><div class="capacity-fill" id="capacity-fill" style="width:0%"></div><span class="capacity-target" id="capacity-target"></span></div><div class="capacity-caption"><span>Баланс относительно потребности</span><span id="capacity-balance">—</span></div></div>
+              <div class="calc-results" aria-live="polite">
+                <div><span>Нагрузка на менеджера</span><strong id="workload-value">—</strong></div>
+                <div><span>Загрузка мощности</span><strong id="utilization-value">—</strong></div>
+                <div><span>Полезная мощность смены</span><strong id="team-capacity-value">—</strong></div>
+              </div>
+              <p class="calc-footnote" id="staffing-assumption"></p>
+            </article>
+            <article class="panel headcount-panel">
+              <div class="panel-overline">ШТАТ ДЛЯ НЕПРЕРЫВНОЙ РАБОТЫ</div>
+              <h3 id="operating-days-title">Покрытие недели</h3>
+              <p class="headcount-intro">Общая численность сотрудников — отдельный расчёт, не равный количеству людей в одной смене.</p>
+              <div class="headcount-options">
+                <div class="headcount-option"><div><span class="option-title">График <span id="schedule-52-label">—</span></span><small>Базовая численность</small></div><strong id="headcount-base">—</strong></div>
+                <div class="headcount-option featured"><div><span class="option-title">График <span id="schedule-reserve-label">—</span> + резерв</span><small>Резерв на отпуска, болезни и пики</small></div><strong id="headcount-reserve">—</strong></div>
+                <div class="headcount-option"><div><span class="option-title">График <span id="schedule-61-label">—</span></span><small>Справочный расчёт</small></div><strong id="headcount-61">—</strong></div>
+              </div>
+              <div class="assumption-note"><span class="assumption-icon">i</span><p id="headcount-reserve-note"></p></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="report-section section-wrap recommendation-section" id="recommendation" aria-labelledby="recommendation-title">
+          <div class="recommendation-card">
+            <div class="recommendation-main"><div class="section-kicker section-kicker-light">05 / РЕШЕНИЕ</div><h2 id="recommendation-title">Сначала проверить текущую модель,<br /><span>затем пилотировать свою команду</span></h2><p id="recommendation-intro"></p><button class="recommendation-button" id="recommendation-toggle" type="button" aria-expanded="false" aria-controls="recommendation-details">Показать рекомендацию <span aria-hidden="true">↗</span></button></div>
+            <div class="recommendation-side" aria-label="Рекомендуемая численность"><div><span>Ежедневная смена</span><strong id="recommendation-shift-count">—</strong><small>менеджеров</small></div><div><span>Штат <span id="recommendation-schedule-label">—</span></span><strong id="recommendation-headcount-range">—</strong><small>с резервом</small></div></div>
+          </div>
+          <div class="recommendation-details" id="recommendation-details" hidden>
+            <div class="details-heading"><div><span class="panel-overline">УПРАВЛЕНЧЕСКОЕ РЕШЕНИЕ</span><h3>Рекомендуемый сценарий перехода</h3></div><button class="details-close" id="recommendation-close" type="button" aria-label="Свернуть рекомендацию">×</button></div>
+            <p class="recommendation-summary" id="recommendation-summary"></p>
+            <div class="priority-grid">
+              <div><span class="priority-number">01</span><strong>Проверить загрузку подрядчика</strong><p id="priority-audit-copy"></p></div>
+              <div><span class="priority-number">02</span><strong>Зафиксировать SLA</strong><p>Измерять время до первого человеческого ответа отдельно по горячим и тёплым лидам, времени суток и каналу обращения.</p></div>
+              <div><span class="priority-number">03</span><strong>Провести сопоставимый пилот</strong><p id="priority-pilot-copy"></p></div>
+              <div><span class="priority-number">04</span><strong>Сохранить резерв</strong><p id="priority-reserve-copy"></p></div>
+            </div>
+            <div class="missing-data">
+              <h4>Что ещё нужно измерить до окончательного решения</h4>
+              <ul>
+                <li>Из чего складывается зафиксированная активность и какая часть времени относится к полезной работе.</li>
+                <li>Сколько менеджеров реально доступно вечером и как распределены обращения по часам.</li>
+                <li>Время до первого ответа человека и конверсию в оплату по скорости реакции.</li>
+                <li>Стоимость подрядчика, фонд оплаты труда с налогами, выручку и маржинальный доход.</li>
+              </ul>
+            </div>
+            <div class="decision-caveat" id="decision-caveat"></div>
+          </div>
+        </section>
+      </main>
+      <footer class="footer section-wrap"><span>NovaSkill · Sales Operations Report</span><span><span id="data-mode-label">Демонстрационный набор данных</span> · <span id="footer-period">—</span> · <span id="footer-source"></span></span><a href="#overview">Наверх ↑</a></footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

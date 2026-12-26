@@ -1,0 +1,129 @@
+@media (max-width: 900px) {
+  .section-wrap { width: min(100% - 40px, 760px); }
+  .topbar { padding-inline: 20px; }
+  .top-nav { gap: 17px; margin-left: 20px; }
+  .hero { grid-template-columns: minmax(0, 1fr) 220px; gap: 18px; padding-top: 48px; }
+  .hero-side { min-height: 225px; padding: 18px; }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .operations-grid, .staffing-grid { grid-template-columns: 1fr; }
+  .priority-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  html { scroll-padding-top: 76px; }
+  .section-wrap { width: calc(100% - 32px); }
+  .topbar { height: 64px; padding-inline: 16px; }
+  .brand-mark { width: 33px; height: 33px; }
+  .brand-copy strong { font-size: 14px; }
+  .top-nav { display: none; }
+  .theme-toggle { width: 38px; height: 38px; padding: 0; }
+  .theme-toggle-label { display: none; }
+  .hero { grid-template-columns: 1fr; gap: 18px; padding-top: 36px; }
+  .eyebrow { font-size: 8px; letter-spacing: 1px; }
+  h1 { margin-top: 15px; font-size: clamp(32px, 9vw, 44px); letter-spacing: -1.7px; }
+  .hero-description { margin-bottom: 17px; font-size: 12px; }
+  .hero-insight { padding: 11px; }
+  .hero-insight p { font-size: 10px; }
+  .hero-side { display: grid; grid-template-columns: 1fr auto; min-height: 0; align-items: center; padding: 15px 17px; }
+  .hero-side-top { grid-column: 1 / -1; }
+  .hero-side-value { margin-top: 11px; font-size: 37px; }
+  .hero-side-caption { grid-column: 1; margin: -1px 0 0; }
+  .side-rule { display: none; }
+  .side-foot { grid-column: 2; grid-row: 2 / span 2; gap: 18px; }
+  .side-foot strong { font-size: 17px; }
+  .side-note { grid-column: 1 / -1; padding-top: 9px; }
+  .kpi-grid { gap: 8px; margin-top: 0; }
+  .kpi-card { padding: 13px 12px 12px; border-radius: 12px; }
+  .kpi-label { font-size: 9px; line-height: 1.35; }
+  .kpi-value { margin: 10px 0 8px; font-size: 27px; }
+  .kpi-foot { gap: 4px 8px; }
+  .kpi-delta, .kpi-period { font-size: 8px; }
+  .report-section { margin-top: 55px; }
+  .section-heading { align-items: flex-start; flex-direction: column; gap: 14px; margin-bottom: 15px; }
+  h2 { font-size: 24px; letter-spacing: -.7px; }
+  .section-subtitle { font-size: 10px; }
+  .month-switch, .funnel-switch { align-self: flex-start; }
+  .trend-card { padding: 17px 14px 14px; }
+  .trend-card-header { flex-direction: column; gap: 11px; }
+  .trend-legend { padding-top: 0; gap: 13px; font-size: 8px; }
+  .trend-chart { grid-template-columns: 1fr; gap: 18px; padding: 20px 0 14px; }
+  .series-title { margin-bottom: 7px; }
+  .series-months { gap: 6px; }
+  .month-column { padding: 7px; }
+  .bar-value { font-size: 12px; }
+  .operations-grid { gap: 10px; }
+  .traffic-panel, .response-panel, .vendor-panel, .funnel-panel, .calculator-panel, .headcount-panel { padding: 16px 14px; }
+  .traffic-main { gap: 16px; padding: 16px 0 18px; }
+  .donut-wrap { flex-basis: 100px; width: 100px; height: 100px; }
+  .donut-center { width: 73px; height: 73px; }
+  .donut-center strong { font-size: 21px; }
+  .traffic-time { font-size: 17px; }
+  .traffic-copy strong { font-size: 9px; }
+  .traffic-copy p { font-size: 8px; }
+  .peak-stat { padding: 9px; }
+  .peak-stat strong { font-size: 18px; }
+  .panel-title-row { gap: 8px; }
+  .panel-title-row h3 { font-size: 14px; }
+  .small-pill { font-size: 7px; padding: 5px 7px; }
+  .response-metrics { gap: 14px; padding: 20px 0 14px; }
+  .response-head strong { font-size: 21px; }
+  .response-head span { font-size: 8px; }
+  .vendor-heading { align-items: flex-start; }
+  .vendor-headcount { gap: 6px; }
+  .vendor-headcount strong { font-size: 23px; }
+  .vendor-headcount span { font-size: 7px; }
+  .vendor-metrics { grid-template-columns: repeat(2, 1fr); gap: 8px 5px; margin-top: 15px; }
+  .vendor-metrics > div { padding: 8px; }
+  .vendor-metrics span { font-size: 7px; }
+  .vendor-metrics strong { font-size: 17px; }
+  .funnel-topline { flex-direction: column; gap: 7px; }
+  .base-count { padding-top: 0; }
+  .funnel-bars { gap: 17px; margin: 21px 0 17px; }
+  .funnel-row { grid-template-columns: minmax(0, 1fr) 42px; gap: 7px 10px; }
+  .funnel-stage-copy { grid-column: 1 / -1; gap: 8px; }
+  .funnel-stage-copy strong { font-size: 9px; }
+  .funnel-stage-copy small { font-size: 7px; }
+  .funnel-track { grid-column: 1; grid-row: 2; height: 11px; }
+  .funnel-value { grid-column: 2; grid-row: 2; font-size: 14px; }
+  .funnel-insight p { font-size: 9px; line-height: 1.5; }
+  .slider-heading label { font-size: 10px; }
+  .staff-status-row { align-items: flex-start; flex-direction: column; gap: 8px; margin: 17px 0 14px; }
+  .status-explain { text-align: left; }
+  .capacity-visual { padding: 10px; }
+  .capacity-labels, .capacity-caption { font-size: 7px; }
+  .calc-results { gap: 5px; }
+  .calc-results strong { font-size: 12px; }
+  .calc-results span { font-size: 7px; }
+  .headcount-option { padding: 9px 10px; }
+  .recommendation-section { margin-top: 55px; }
+  .recommendation-card { grid-template-columns: 1fr; gap: 20px; padding: 23px 20px; }
+  .recommendation-main h2 { font-size: 25px; }
+  .recommendation-main > p { font-size: 10px; }
+  .recommendation-side { grid-template-columns: 1fr 1fr; gap: 15px; padding: 15px 0 0; border-top: 1px solid rgba(255,255,255,.16); border-left: 0; }
+  .recommendation-side strong { font-size: 23px; }
+  .recommendation-details { padding: 17px 14px; }
+  .details-heading h3 { font-size: 15px; }
+  .recommendation-summary { font-size: 10px; }
+  .priority-grid { grid-template-columns: 1fr 1fr; gap: 7px; }
+  .priority-grid > div { padding: 10px; }
+  .priority-number { margin-bottom: 8px; }
+  .priority-grid strong { font-size: 8px; }
+  .priority-grid p { font-size: 7px; }
+  .footer { flex-wrap: wrap; margin-top: 38px; padding-bottom: 22px; font-size: 7px; }
+}
+
+@media (max-width: 380px) {
+  .section-wrap { width: calc(100% - 28px); }
+  .kpi-card { padding-inline: 10px; }
+  .kpi-value { font-size: 24px; }
+  .kpi-label { font-size: 8px; }
+  .traffic-main { gap: 12px; }
+  .donut-wrap { flex-basis: 88px; width: 88px; height: 88px; }
+  .donut-center { width: 65px; height: 65px; }
+  .donut-center strong { font-size: 19px; }
+  .traffic-time { font-size: 15px; }
+  .small-pill { white-space: normal; text-align: center; }
+  .vendor-headcount span { max-width: 77px; }
+  .capacity-labels { align-items: flex-start; }
+  .priority-grid { grid-template-columns: 1fr; }
+}

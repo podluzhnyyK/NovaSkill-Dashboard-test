@@ -1,0 +1,438 @@
+/*
+ * NovaSkill readability pass
+ * Larger type, stronger contrast, calmer line lengths and touch-friendly controls.
+ * Loaded after the base and responsive styles so these values apply to every viewport.
+ */
+
+:root {
+  font-size: 16px;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.brand-copy strong { font-size: 17px; }
+.brand-copy small { font-size: 11px; letter-spacing: .9px; }
+.top-nav { gap: 26px; }
+.top-nav a { font-size: 14px; }
+.theme-toggle { min-height: 42px; padding-inline: 14px; font-size: 13px; }
+.theme-icon { width: 18px; height: 18px; }
+
+.eyebrow,
+.section-kicker,
+.panel-overline,
+.side-label {
+  font-size: 11.5px;
+  letter-spacing: .9px;
+}
+
+h1 { line-height: 1.12; }
+h2 { line-height: 1.22; }
+h3 { font-size: 19px; line-height: 1.3; }
+.hero-description { max-width: 620px; font-size: 16px; line-height: 1.7; }
+.hero-insight { gap: 13px; padding: 15px 17px; }
+.hero-insight p { font-size: 14px; line-height: 1.65; }
+.hero-side { padding: 22px 23px 19px; }
+.hero-side .side-label { font-size: 11px; }
+.hero-side-caption { font-size: 13px; }
+.side-foot { gap: 30px; }
+.side-foot span { font-size: 12px; }
+.side-note { font-size: 11.5px; line-height: 1.45; }
+
+.kpi-grid { gap: 14px; }
+.kpi-card { padding: 20px 20px 17px; }
+.kpi-label { font-size: 13px; line-height: 1.45; }
+.kpi-value { margin: 14px 0 11px; font-size: 36px; }
+.kpi-delta { font-size: 12px; }
+.kpi-period { font-size: 11.5px; }
+
+.report-section { margin-top: 84px; }
+.section-heading { margin-bottom: 23px; }
+.section-subtitle { font-size: 14px; line-height: 1.65; }
+.month-switch,
+.funnel-switch { padding: 5px; }
+.switch-button { min-width: 52px; min-height: 40px; font-size: 13px; }
+.trend-card { padding: 25px 27px 20px; }
+.panel-overline { margin-bottom: 7px; }
+.trend-legend { gap: 20px; font-size: 12px; }
+.legend-dot,
+.series-color { width: 9px; height: 9px; }
+.trend-chart { gap: 32px; padding: 30px 0 20px; }
+.series-title { margin-bottom: 14px; font-size: 13px; }
+.series-title small { font-size: 11.5px; }
+.series-months { gap: 12px; }
+.month-column { gap: 8px; padding: 10px; }
+.bar-value { font-size: 16px; }
+.bar-track { height: 11px; }
+.bar-month { font-size: 12px; }
+.trend-callout { padding: 13px 15px; font-size: 13px; line-height: 1.6; }
+.chart-footnote { font-size: 11.5px; line-height: 1.6; }
+
+.traffic-panel,
+.response-panel { padding: 24px 25px; }
+.small-pill { padding: 7px 11px; font-size: 11.5px; }
+.traffic-main { gap: 26px; padding: 22px 0 25px; }
+.donut-wrap { flex-basis: 132px; width: 132px; height: 132px; }
+.donut-center { width: 96px; height: 96px; }
+.donut-center strong { font-size: 28px; }
+.donut-center strong span { font-size: 16px; }
+.donut-center small { font-size: 12px; }
+.traffic-time { font-size: 22px; }
+.traffic-copy { gap: 7px; }
+.traffic-copy strong { font-size: 14px; line-height: 1.45; }
+.traffic-copy p { max-width: 260px; font-size: 13px; line-height: 1.6; }
+.peak-grid { gap: 10px; }
+.peak-stat { padding: 13px 14px; }
+.peak-stat span,
+.peak-stat small { font-size: 11.5px; line-height: 1.45; }
+.peak-stat strong { font-size: 23px; }
+.ratio-note { margin-top: 13px; font-size: 12px; line-height: 1.6; }
+.status-tag { padding: 7px 11px; font-size: 11.5px; }
+.response-metrics { gap: 19px; padding: 26px 0 19px; }
+.response-head { gap: 12px; }
+.response-head span { font-size: 12px; }
+.metric-track { height: 9px; }
+.response-note { gap: 10px; padding: 12px; }
+.note-mark { flex-basis: 22px; width: 22px; height: 22px; font-size: 12px; }
+.response-note p { font-size: 12px; line-height: 1.6; }
+.vendor-panel { padding: 23px 25px 19px; }
+.vendor-headcount span { font-size: 12px; }
+.vendor-metrics { gap: 10px; margin-top: 22px; }
+.vendor-metrics > div { gap: 9px; padding: 13px 14px; }
+.vendor-metrics span { font-size: 12px; line-height: 1.5; }
+.vendor-metrics strong { font-size: 21px; }
+.vendor-metrics strong small { font-size: 12px; }
+.vendor-footnote { font-size: 12px; line-height: 1.6; }
+
+.funnel-panel { padding: 25px 27px 20px; }
+.base-count { font-size: 12px; }
+.funnel-bars { gap: 22px; margin: 31px 0 24px; }
+.funnel-row { grid-template-columns: 260px minmax(80px, 1fr) 52px; gap: 22px; }
+.funnel-stage-copy { gap: 13px; }
+.funnel-step { font-size: 12px; }
+.funnel-stage-copy strong { font-size: 14px; line-height: 1.4; }
+.funnel-stage-copy small { font-size: 11.5px; }
+.funnel-track { height: 16px; }
+.funnel-value { font-size: 18px; }
+.funnel-value small { font-size: 12px; }
+.funnel-insight { gap: 12px; padding: 13px 15px; }
+.funnel-insight p { font-size: 13px; line-height: 1.6; }
+
+.calculator-panel,
+.headcount-panel { padding: 25px 26px; }
+.slider-heading { margin-top: 21px; }
+.slider-heading label { font-size: 14px; }
+.slider-heading output { min-width: 44px; height: 40px; font-size: 19px; }
+.manager-slider { height: 8px; margin-block: 8px; }
+.manager-slider::-webkit-slider-thumb { width: 22px; height: 22px; }
+.manager-slider::-moz-range-thumb { width: 16px; height: 16px; }
+.slider-scale { margin-top: 9px; font-size: 11.5px; }
+.staff-status-row { margin: 23px 0 19px; }
+.status-explain { font-size: 12px; line-height: 1.5; }
+.capacity-visual { padding: 15px; }
+.capacity-labels,
+.capacity-caption { font-size: 11.5px; line-height: 1.5; }
+.capacity-labels strong { font-size: 13px; }
+.capacity-track { height: 11px; margin: 13px 0 9px; }
+.capacity-caption { font-size: 11.5px; }
+.calc-results { gap: 11px; margin-top: 16px; }
+.calc-results div { gap: 6px; }
+.calc-results span { font-size: 11.5px; line-height: 1.5; }
+.calc-results strong { font-size: 16px; }
+.calc-footnote { font-size: 11.5px; line-height: 1.6; }
+.headcount-intro { margin: 10px 0 17px; font-size: 13px; line-height: 1.6; }
+.headcount-options { gap: 9px; }
+.headcount-option { padding: 12px 14px; }
+.option-title { font-size: 13px; }
+.headcount-option small { font-size: 11.5px; line-height: 1.45; }
+.headcount-option > strong { font-size: 22px; }
+.headcount-option > strong small { font-size: 12px; }
+.assumption-note { gap: 10px; margin-top: 16px; padding: 13px; }
+.assumption-icon { flex-basis: 21px; width: 21px; height: 21px; font-size: 12px; }
+.assumption-note p { font-size: 12px; line-height: 1.6; }
+
+.recommendation-section { margin-top: 84px; }
+.recommendation-card { padding: 34px 38px; }
+.recommendation-main > p { font-size: 14px; line-height: 1.7; }
+.recommendation-button { min-height: 46px; padding-inline: 17px; font-size: 13px; }
+.recommendation-side { gap: 18px; }
+.recommendation-side span { font-size: 12px; }
+.recommendation-side strong { font-size: 31px; }
+.recommendation-side small { font-size: 11.5px; }
+.recommendation-details { padding: 27px 29px; }
+.details-heading { align-items: center; }
+.details-heading h3 { font-size: 20px; }
+.details-close { width: 40px; height: 40px; font-size: 23px; }
+.recommendation-summary { margin: 20px 0; font-size: 14px; line-height: 1.7; }
+.priority-grid { gap: 13px; }
+.priority-grid > div { padding: 15px; }
+.priority-number { margin-bottom: 14px; font-size: 13px; }
+.priority-grid strong { margin-bottom: 8px; font-size: 13px; line-height: 1.45; }
+.priority-grid p { font-size: 12px; line-height: 1.6; }
+.decision-caveat { margin-top: 16px; padding: 14px 16px; font-size: 12px; line-height: 1.65; }
+.footer { margin-top: 60px; padding: 23px 0 31px; font-size: 11.5px; }
+
+
+/* V3: analytical caveats and scenario assumptions stay readable. */
+.launch-note {
+  margin: 14px 0 0;
+  padding: 13px 15px;
+  border-left: 3px solid var(--blue);
+  border-radius: 0 10px 10px 0;
+  background: var(--surface-soft);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+.launch-note strong { color: var(--text); }
+.response-note p { font-size: 12.5px; line-height: 1.65; }
+.calc-footnote { font-size: 12.5px; line-height: 1.65; }
+.decision-caveat { font-size: 12.5px; line-height: 1.7; }
+
+/* Tablet and mobile: keep secondary information readable without creating overflow. */
+@media (max-width: 900px) {
+  .top-nav { gap: 16px; }
+  .top-nav a { font-size: 13px; }
+  .hero-description { font-size: 15px; }
+  .kpi-grid { gap: 11px; }
+  .kpi-card { padding: 17px; }
+  .funnel-row { grid-template-columns: 220px minmax(80px, 1fr) 48px; gap: 16px; }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .section-wrap { width: calc(100% - 32px); }
+  .topbar { height: 66px; }
+  .brand-copy strong { font-size: 16px; }
+  .brand-copy small { font-size: 10.5px; }
+  .theme-toggle { width: 42px; height: 42px; min-height: 42px; }
+  .hero { padding-top: 38px; gap: 18px; }
+  .eyebrow { flex-wrap: wrap; gap: 7px; font-size: 10.5px; line-height: 1.5; letter-spacing: .55px; }
+  h1 { font-size: clamp(34px, 9vw, 42px); letter-spacing: -1.5px; }
+  .hero-description { margin-bottom: 18px; font-size: 15px; line-height: 1.65; }
+  .hero-insight { padding: 13px; }
+  .hero-insight p { font-size: 13.5px; line-height: 1.6; }
+  .hero-side { padding: 16px 18px; }
+  .hero-side .side-label { font-size: 10.5px; }
+  .hero-side-caption { font-size: 12px; }
+  .side-foot { gap: 16px; }
+  .side-foot strong { font-size: 19px; }
+  .side-foot span { font-size: 11.5px; }
+  .side-note { font-size: 11px; }
+  .kpi-grid { gap: 9px; }
+  .kpi-card { padding: 14px 13px 13px; }
+  .kpi-label { font-size: 12.5px; line-height: 1.4; }
+  .kpi-value { margin: 11px 0 9px; font-size: 29px; }
+  .kpi-delta { font-size: 11.5px; }
+  .kpi-period { font-size: 11px; }
+  .report-section { margin-top: 62px; }
+  .section-heading { gap: 14px; margin-bottom: 17px; }
+  .section-kicker { font-size: 11px; }
+  h2 { font-size: 25px; line-height: 1.23; }
+  .section-subtitle { font-size: 13.5px; line-height: 1.6; }
+  .month-switch,
+  .funnel-switch { padding: 4px; }
+  .switch-button { min-width: 54px; min-height: 40px; padding-inline: 12px; font-size: 12.5px; }
+  .trend-card { padding: 19px 16px 16px; }
+  .trend-card-header { gap: 12px; }
+  .panel-overline { font-size: 10.5px; }
+  h3 { font-size: 18px; }
+  .trend-legend { flex-wrap: wrap; gap: 10px 15px; font-size: 11.5px; }
+  .trend-chart { gap: 20px; padding: 21px 0 16px; }
+  .series-title { margin-bottom: 9px; font-size: 12.5px; }
+  .series-title small { font-size: 11px; }
+  .series-months { gap: 6px; }
+  .month-column { gap: 7px; padding: 8px 6px; }
+  .bar-value { font-size: 14px; }
+  .bar-month { font-size: 11.5px; }
+  .trend-callout { padding: 12px; font-size: 12.5px; }
+  .chart-footnote { font-size: 11px; }
+  .traffic-panel,
+  .response-panel,
+  .vendor-panel,
+  .funnel-panel,
+  .calculator-panel,
+  .headcount-panel { padding: 19px 16px; }
+  .traffic-main { gap: 14px; padding: 18px 0 20px; }
+  .donut-wrap { flex-basis: 96px; width: 96px; height: 96px; }
+  .donut-center { width: 70px; height: 70px; }
+  .donut-center strong { font-size: 21px; }
+  .donut-center strong span { font-size: 13px; }
+  .donut-center small { font-size: 11px; }
+  .traffic-time { font-size: 18px; }
+  .traffic-copy strong { font-size: 12.5px; }
+  .traffic-copy p { font-size: 11.8px; line-height: 1.5; }
+  .peak-grid { gap: 8px; }
+  .peak-stat { padding: 11px; }
+  .peak-stat span,
+  .peak-stat small { font-size: 11px; }
+  .peak-stat strong { font-size: 20px; }
+  .ratio-note { font-size: 11.5px; }
+  .status-tag { font-size: 10.5px; }
+  .response-metrics { gap: 16px; padding: 21px 0 16px; }
+  .response-head { align-items: flex-start; flex-wrap: wrap; }
+  .response-head strong { font-size: 22px; }
+  .response-head span { font-size: 11.5px; text-align: left; }
+  .response-note p { font-size: 11.8px; }
+  .launch-note { padding: 11px 12px; font-size: 11.8px; line-height: 1.6; }
+  .calc-footnote { font-size: 11.8px; }
+  .decision-caveat { font-size: 11.5px; line-height: 1.6; }
+  .vendor-heading { gap: 12px; }
+  .vendor-headcount { gap: 7px; }
+  .vendor-headcount strong { font-size: 24px; }
+  .vendor-headcount span { font-size: 11px; }
+  .vendor-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+  .vendor-metrics > div { gap: 6px; padding: 10px; }
+  .vendor-metrics span { font-size: 11.5px; }
+  .vendor-metrics strong { font-size: 19px; }
+  .vendor-footnote { font-size: 11.5px; }
+  .funnel-topline { gap: 9px; }
+  .base-count { font-size: 11.5px; }
+  .funnel-bars { gap: 19px; margin: 22px 0 19px; }
+  .funnel-row { grid-template-columns: minmax(0, 1fr) 45px; gap: 8px 10px; }
+  .funnel-stage-copy { grid-column: 1 / -1; gap: 10px; }
+  .funnel-step { font-size: 11.5px; }
+  .funnel-stage-copy strong { font-size: 12.5px; }
+  .funnel-stage-copy small { font-size: 11px; }
+  .funnel-track { grid-column: 1; grid-row: 2; height: 12px; }
+  .funnel-value { grid-column: 2; grid-row: 2; font-size: 16px; }
+  .funnel-value small { font-size: 11px; }
+  .funnel-insight p { font-size: 12px; line-height: 1.55; }
+  .slider-heading label { font-size: 13px; }
+  .slider-scale { font-size: 11px; }
+  .staff-status-row { align-items: flex-start; flex-direction: column; gap: 9px; margin: 18px 0 16px; }
+  .status-explain { font-size: 11.5px; text-align: left; }
+  .capacity-visual { padding: 12px; }
+  .capacity-labels,
+  .capacity-caption { align-items: flex-start; font-size: 10.5px; }
+  .capacity-labels strong { font-size: 11.5px; }
+  .capacity-caption { font-size: 10.5px; }
+  .calc-results { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 9px; }
+  .calc-results div:last-child { grid-column: 1 / -1; }
+  .calc-results span { font-size: 11px; }
+  .calc-results strong { font-size: 15px; }
+  .calc-footnote { font-size: 11px; }
+  .headcount-intro { font-size: 12px; }
+  .headcount-option { padding: 11px 12px; }
+  .option-title { font-size: 12.5px; }
+  .headcount-option small { font-size: 11px; }
+  .headcount-option > strong { font-size: 20px; }
+  .assumption-note p { font-size: 11.5px; }
+  .recommendation-section { margin-top: 62px; }
+  .recommendation-card { gap: 22px; padding: 25px 21px; }
+  .recommendation-main h2 { font-size: 27px; }
+  .recommendation-main > p { font-size: 13px; line-height: 1.6; }
+  .recommendation-button { min-height: 44px; font-size: 12.5px; }
+  .recommendation-side { gap: 16px; padding-top: 16px; }
+  .recommendation-side span { font-size: 11.5px; }
+  .recommendation-side strong { font-size: 25px; }
+  .recommendation-side small { font-size: 11px; }
+  .recommendation-details { padding: 19px 16px; }
+  .details-heading h3 { font-size: 17px; }
+  .recommendation-summary { font-size: 12.5px; }
+  .priority-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .priority-grid > div { padding: 11px; }
+  .priority-number { margin-bottom: 9px; font-size: 12px; }
+  .priority-grid strong { font-size: 11.5px; }
+  .priority-grid p { font-size: 11px; line-height: 1.5; }
+  .decision-caveat { padding: 12px; font-size: 11px; }
+  .footer { gap: 10px 16px; margin-top: 42px; font-size: 10.5px; }
+}
+
+@media (max-width: 380px) {
+  .section-wrap { width: calc(100% - 28px); }
+  .eyebrow { font-size: 10px; }
+  .kpi-card { padding-inline: 10px; }
+  .kpi-label { font-size: 12px; }
+  .kpi-value { font-size: 27px; }
+  .kpi-period { font-size: 10.5px; }
+  .traffic-main { gap: 11px; }
+  .donut-wrap { flex-basis: 88px; width: 88px; height: 88px; }
+  .donut-center { width: 64px; height: 64px; }
+  .donut-center strong { font-size: 19px; }
+  .traffic-time { font-size: 16px; }
+  .traffic-copy strong { font-size: 12px; }
+  .traffic-copy p { font-size: 11.5px; }
+  .small-pill { white-space: normal; text-align: center; }
+  .vendor-heading { align-items: flex-start; }
+  .vendor-headcount span { max-width: 95px; }
+  .capacity-labels,
+  .capacity-caption { flex-wrap: wrap; }
+  .priority-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .eyebrow,
+  .brand-copy small,
+  .hero-side .side-label,
+  .section-kicker,
+  .panel-overline,
+  .kpi-period,
+  .status-tag,
+  .capacity-labels,
+  .capacity-caption,
+  .footer { font-size: 11.5px; }
+}
+
+@media (max-width: 380px) {
+  .eyebrow { font-size: 11px; }
+}
+
+
+/* v4: contractor benchmark and explicit data-quality disclosures */
+.outsourcing-benchmark {
+  margin-top: 22px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-soft);
+}
+.benchmark-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 17px; }
+.benchmark-heading h4 { margin: 0; color: var(--text); font: 750 16px/1.4 'Manrope', 'Segoe UI', sans-serif; }
+.benchmark-bars { display: grid; gap: 15px; }
+.benchmark-row { display: grid; gap: 7px; }
+.benchmark-label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.benchmark-label > span { color: var(--text-secondary); font-size: 13px; }
+.benchmark-label strong { color: var(--text); font-size: 14px; white-space: nowrap; }
+.benchmark-track { height: 12px; overflow: hidden; border-radius: 999px; background: var(--chart-track); }
+.benchmark-fill { display: block; height: 100%; border-radius: inherit; transition: width .25s ease; }
+.benchmark-fill-required { background: var(--blue); }
+.benchmark-fill-contractor { background: var(--cyan); }
+.benchmark-delta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 17px; }
+.benchmark-delta > div { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.benchmark-delta strong { color: var(--text); font: 800 22px/1.2 'Manrope', 'Segoe UI', sans-serif; font-variant-numeric: tabular-nums; }
+.benchmark-delta span { color: var(--text-secondary); font-size: 12px; line-height: 1.45; }
+.benchmark-activity { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.benchmark-activity > div { display: flex; flex-direction: column; gap: 3px; padding: 11px 13px; border-left: 3px solid var(--border-strong); }
+.benchmark-activity strong { color: var(--text); font: 750 18px/1.2 'Manrope', 'Segoe UI', sans-serif; font-variant-numeric: tabular-nums; }
+.benchmark-activity span { color: var(--text-secondary); font-size: 12px; line-height: 1.5; }
+.benchmark-warning { margin: 13px 0 0; padding: 12px 14px; border-left: 3px solid var(--amber); border-radius: 0 9px 9px 0; background: var(--amber-soft); color: var(--text-secondary); font-size: 12.5px; line-height: 1.65; }
+.benchmark-warning strong { color: var(--text); }
+.missing-data { margin-top: 17px; padding: 16px 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-soft); }
+.missing-data h4 { margin: 0 0 10px; color: var(--text); font: 750 15px/1.4 'Manrope', 'Segoe UI', sans-serif; }
+.missing-data ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 22px; margin: 0; padding-left: 19px; color: var(--text-secondary); font-size: 12.5px; line-height: 1.55; }
+.missing-data li::marker { color: var(--blue); }
+
+@media (max-width: 640px) {
+  .outsourcing-benchmark { margin-top: 17px; padding: 15px 13px; }
+  .benchmark-heading { flex-direction: column; gap: 9px; }
+  .benchmark-heading h4 { font-size: 15px; }
+  .benchmark-label { align-items: flex-start; flex-direction: column; gap: 2px; }
+  .benchmark-label > span { font-size: 12.5px; }
+  .benchmark-label strong { font-size: 13px; }
+  .benchmark-delta { gap: 8px; }
+  .benchmark-delta > div { padding: 10px; }
+  .benchmark-delta strong { font-size: 19px; }
+  .benchmark-delta span { font-size: 11.5px; }
+  .benchmark-activity { gap: 7px; }
+  .benchmark-activity > div { padding: 9px 8px; }
+  .benchmark-activity strong { font-size: 16px; }
+  .benchmark-activity span { font-size: 11px; }
+  .benchmark-warning { padding: 10px 11px; font-size: 11.5px; }
+  .missing-data { padding: 13px; }
+  .missing-data ul { grid-template-columns: 1fr; gap: 7px; font-size: 12px; }
+}
